@@ -183,7 +183,11 @@ The extension and userscript expose `window.aiSourceScraper` with `.scan()`, `.b
 ## Acknowledgment
 The code was developed with the assistance of Claude (Anthropic, 2026) through an iterative vibe-coding process.
 
-## Full citation (APA 7, software)
+## How to cite
 
-Omena, J. J. (2026). AI Source Scraper (Version 1.7) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.20945556
-```
+If you use AI Source Scraper in your research or teaching, please cite the version used:
+
+> Omena, J. J. (2026). *AI Source Scraper* (Version 1.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21400554
+
+This DOI identifies version 1.7.0. For a general reference to the software across versions, use https://doi.org/10.5281/zenodo.20945555.
+
