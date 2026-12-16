@@ -1,25 +1,26 @@
 # AI Source Scraper - Quick Start
 
-This guide is for the browser-extension workflow in v1.3.1. AI Source Scraper captures the sources shown in AI search source/activity panels and adds research metadata so each capture can be compared or revisited later.
+This guide is for the browser-extension workflow in v1.8. AI Source Scraper captures the sources shown in AI search source/activity panels and adds research metadata so each capture can be compared or revisited later.
 
 ## 1. Open an AI search response
 
-Open a response on a supported AI platform that has searched the web.
+Open a response on a supported AI platform (Claude, Gemini, ChatGPT, Perplexity or Mistral) that has searched the web.
 
-You do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan.
+On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan. On **Perplexity**, open its **Sources** panel first: some of its sources only appear there.
+
+The AI Source Scraper panel starts **minimised**, as a small pill in the bottom-right corner. Click the pill to open it; **–** shrinks it back.
 
 ## 2. Set the capture metadata
 
 In the floating AI Source Scraper panel, complete the fields in this order:
 
 1. **Capture mode**: `Longitudinal` or `Comparative`
-2. **Session label**
-3. **Prompt condition**: `Isolated`, `Initial`, or `Follow-up`
-4. **Search condition**: `AI search` or `Agentic AI search`
-5. **Prompt framing**: `Underspecified`, `Program`, `Anti-program`, or `Ambiguous`
-6. **AI fieldwork observations**: optional notes about what you observed during the capture
+2. **Search condition**: `AI search` or `Agentic AI search`
+3. **Prompt condition** (Longitudinal mode only): `Isolated`, `Initial`, or `Follow-up`; or **Prompt framing** (Comparative mode only): `Underspecified`, `Program`, `Anti-program`, or `Ambiguous`
+4. **Session label**
+5. **AI fieldwork observations**: optional notes about what you observed during the capture
 
-The same metadata fields are available in both capture modes.
+The panel shows Prompt condition in Longitudinal mode and Prompt framing in Comparative mode.
 
 ## 3. Scan and add to the session
 
@@ -74,7 +75,7 @@ For definitions, examples, code values, and the visual research schema, see **[R
 
 ChatGPT and Gemini can be studied in logged-in or logged-out conditions where anonymous access is available, although usage limits may apply. Claude.ai requires an account to conduct a conversation, so captures from Claude are always from an authenticated session.
 
-This means a logged-in versus logged-out comparison is only possible on platforms that expose both conditions.
+Perplexity also works without an account. Mistral needs an account. This means a logged-in versus logged-out comparison is only possible on ChatGPT, Gemini and Perplexity. See *Scraping conditions* in the [README](../README.md) for the full table, including a note on Perplexity's cited and uncited sources.
 
 ## Troubleshooting
 

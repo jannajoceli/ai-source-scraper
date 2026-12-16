@@ -202,18 +202,17 @@ For example, changing from `ai_search` to `agentic_ai_search` changes the **sear
 
 ## Panel field order
 
-The v1.3.1 interface follows this sequence:
+The v1.8 interface starts **minimised**, as a small pill in the bottom-right corner (logo, name, version). Click the pill to open the panel; **–** shrinks it back. The open panel follows this sequence:
 
 **Capture mode** (`Longitudinal` default | `Comparative`)  
-→ **Session label**  
-→ **Prompt condition**  
 → **Search condition**  
-→ **Prompt framing**  
+→ **Prompt condition** (Longitudinal only) or **Prompt framing** (Comparative only)  
+→ **Session label**  
 → **AI fieldwork observations**  
 → **Scan and add to session**  
 → session summary  
 → **Download all (CSV + JSON + TXT)**  
-→ separate file downloads  
+→ **Download files separately** (CSV, JSON, TXT)  
 → clear buffer  
 → citation footer
 
