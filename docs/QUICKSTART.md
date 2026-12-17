@@ -4,9 +4,9 @@ This guide is for the browser-extension workflow in v1.8. AI Source Scraper capt
 
 ## 1. Open an AI search response
 
-Open a response on a supported AI platform (Claude, Gemini, ChatGPT, Perplexity or Mistral) that has searched the web.
+Open a response on a supported AI platform (Claude, Gemini, ChatGPT, Perplexity, Mistral or DeepSeek) that has searched the web.
 
-On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan. On **Perplexity**, open its **Sources** panel first: some of its sources only appear there.
+On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan. On **Perplexity**, open its **Sources** panel first: some of its sources only appear there. On **DeepSeek**, open the **"Found N web pages"** panel first, for the same reason.
 
 The AI Source Scraper panel starts **minimised**, as a small pill in the bottom-right corner. Click the pill to open it; **–** shrinks it back.
 
@@ -75,7 +75,7 @@ For definitions, examples, code values, and the visual research schema, see **[R
 
 ChatGPT and Gemini can be studied in logged-in or logged-out conditions where anonymous access is available, although usage limits may apply. Claude.ai requires an account to conduct a conversation, so captures from Claude are always from an authenticated session.
 
-Perplexity also works without an account. Mistral needs an account. This means a logged-in versus logged-out comparison is only possible on ChatGPT, Gemini and Perplexity. See *Scraping conditions* in the [README](../README.md) for the full table, including a note on Perplexity's cited and uncited sources.
+Perplexity also works without an account. Mistral and DeepSeek need an account. This means a logged-in versus logged-out comparison is only possible on ChatGPT, Gemini and Perplexity. See *Scraping conditions* in the [README](../README.md) for the full table, including a note on Perplexity's cited and uncited sources.
 
 ## Troubleshooting
 

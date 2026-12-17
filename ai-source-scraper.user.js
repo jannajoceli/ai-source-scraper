@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         AI Source Scraper (Claude / Gemini / ChatGPT / Perplexity / Mistral)
+// @name         AI Source Scraper (Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek)
 // @namespace    janna.dmi26.ai-source-scraper
 // @version      1.8
-// @description  Capture cited web sources and metadata from Claude, Gemini, ChatGPT, Perplexity and Mistral for digital methods research. Records capture mode, prompt condition, search condition, prompt framing, citation status and search query; exports CSV + JSON + fieldwork-observations TXT.
+// @description  Capture cited web sources and metadata from Claude, Gemini, ChatGPT, Perplexity, Mistral and DeepSeek for digital methods research. Records capture mode, prompt condition, search condition, prompt framing, citation status and search query; exports CSV + JSON + fieldwork-observations TXT.
 // @match        https://claude.ai/*
 // @match        https://gemini.google.com/*
 // @match        https://chatgpt.com/*
@@ -10,6 +10,7 @@
 // @match        https://www.perplexity.ai/*
 // @match        https://perplexity.ai/*
 // @match        https://chat.mistral.ai/*
+// @match        https://chat.deepseek.com/*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -18,7 +19,8 @@
    (tool version lives in manifest.json / the userscript @version header)
    ---------------------------------------------------------------------------
    Captures cited web sources from the source/activity panels of Claude,
-   Gemini, ChatGPT, Perplexity and Mistral for digital methods research. Exports CSV + JSON +
+   Gemini, ChatGPT, Perplexity, Mistral and DeepSeek for digital methods
+   research. Exports CSV + JSON +
    an "AI fieldwork observations" .txt companion (shared filename stamp).
 
    RESEARCH VARIABLES written into every exported row (all independent —
@@ -69,6 +71,7 @@
     : (host.includes('chatgpt.com') || host.includes('chat.openai.com')) ? 'chatgpt'
     : (host === 'perplexity.ai' || host.endsWith('.perplexity.ai')) ? 'perplexity'
     : host === 'chat.mistral.ai' ? 'mistral'
+    : host === 'chat.deepseek.com' ? 'deepseek'
     : 'unknown';
 
   // ===== Editable config ===================================================
@@ -76,7 +79,7 @@
     'accounts.google.com','myaccount.google.com','policies.google.com','support.google.com',
     'help.openai.com','support.anthropic.com','auth.openai.com','cdn.oaistatic.com',
     'files.oaiusercontent.com',
-    'perplexity.ai','mistral.ai',
+    'perplexity.ai','mistral.ai','deepseek.com',
     // Library "full text" links that Perplexity adds to source cards for
     // signed-in users with an institutional library: not cited sources.
     'libkey.io'];
@@ -136,7 +139,7 @@
   // ===== file_id parsing (same convention as console-buffered build) =======
   const parseId = id => {
     const parts = String(id || '').split('_').filter(Boolean);
-    const platforms = ['claude', 'gemini', 'chatgpt', 'perplexity', 'mistral'];
+    const platforms = ['claude', 'gemini', 'chatgpt', 'perplexity', 'mistral', 'deepseek'];
     let prompt_id = '', thread_state = ''; const rest = [];
     parts.forEach((p, i) => { const low = p.toLowerCase();
       if (!prompt_id && /^(p0|m\d+)$/i.test(p)) prompt_id = low;
@@ -188,7 +191,10 @@
   const rowOf = a => { let node = a;
     for (let d = 0; d < 8 && node.parentElement && node.parentElement !== document.body; d++) {
       const p = node.parentElement;
-      const sib = [...p.children].filter(c => c.querySelector && c.querySelector('a[href^="http"]')).length;
+      // A sibling counts if it contains a link, or IS a source-card link
+      // itself (DeepSeek lists its result cards as bare sibling links).
+      const sib = [...p.children].filter(c => (c.querySelector && c.querySelector('a[href^="http"]'))
+        || (c.matches && c.matches('a[href^="http"]') && anchorLines(c) >= 2)).length;
       if (sib >= 3) return node;
       node = p;
     }
@@ -224,8 +230,10 @@
     return t.length >= 2 && t.length <= 40 && !/\s/.test(t) && !!hn
       && hn.toLowerCase().includes(t);
   };
+  // Counts lines of real text in a link (a citation chip such as "-\n1"
+  // has none, so it is never mistaken for a source card).
   const anchorLines = a => (a.innerText || a.textContent || '').split('\n')
-    .map(s => s.trim()).filter(Boolean).length;
+    .map(s => s.trim()).filter(s => /[a-z]{2,}/i.test(s)).length;
   // A link counts as "in prose" when it sits inside an answer paragraph or
   // list item that has substantially more text than the link itself, and the
   // paragraph does not START with the link (a search-result line does: title
@@ -267,6 +275,14 @@
     // "direct.mit") that is not a full hostname: drop it so the real title
     // stays the title.
     if (rest.length >= 2 && isSiteLabel(rest[0], hostname)) rest = rest.slice(1);
+    // DeepSeek's "Search results" cards read: site name, date, number, title,
+    // snippet. Skip everything up to the last date/number line in the first
+    // four lines, so the title stays the title.
+    if (PLATFORM === 'deepseek' && rest.length >= 3) {
+      const isMeta = l => /^\d{4}[\/.-]\d{1,2}[\/.-]\d{1,2}$/.test(l) || /^\d{1,3}$/.test(l);
+      const cut = rest.slice(0, 4).map(isMeta).lastIndexOf(true);
+      if (cut >= 0 && rest.length > cut + 1) rest = rest.slice(cut + 1);
+    }
     // Mistral's "Searched" list: each result link's own text is the clean
     // title (the list is usually collapsed, so the surrounding text comes out
     // glued together). Use the link text and treat the entry as a card, so it
@@ -376,6 +392,11 @@
         // through a "+N" chip, which the page does not reveal without a
         // click (and a click opens the source), so they stay blank: unknown.
         r.citation_status = r._prose ? 'cited' : '';
+      } else if (PLATFORM === 'deepseek') {
+        // DeepSeek links every citation number in the answer to one page,
+        // and its "Search results" panel lists every page it found
+        // (tested 16-17 Dec 2026: 12 found, 8 cited, 4 never cited).
+        r.citation_status = r._prose ? 'cited' : 'retrieved_only';
       } else if (PLATFORM === 'mistral') {
         // Mistral cites inline; its "Searched" list also holds results the
         // answer never used.
