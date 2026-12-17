@@ -11,6 +11,9 @@ All notable changes to the AI Source Scraper are documented here.
 - Mistral's collapsed "Searched" list is captured, so results it retrieved but never cited are included and marked `retrieved_only`.
 - `extension/` folder with the extension source (`manifest.json`, `content.js`, icons).
 
+### Removed
+- **The Tampermonkey userscript (`ai-source-scraper.user.js`) is retired.** Use the browser extension, or the console version where you cannot install it. The userscript up to v1.8.0 remains available in earlier releases on GitHub and Zenodo; copies already installed keep working, and if the extension is installed too, its panel replaces the userscript's.
+
 ### Changed
 - The panel always starts **minimised**, as a pill in the bottom-right corner; click to open, **–** to shrink it back.
 - Titles: when a source appears both in the answer and in a sources panel, the panel card's title and description are kept instead of the surrounding paragraph. Perplexity's short site labels are no longer saved as titles; Mistral titles come from its search-result links.

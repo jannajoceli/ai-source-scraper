@@ -93,17 +93,13 @@ automatically, so you don't type them. A second argument becomes a free-text `no
 | `capture_date` | date of the scan (from `capture_timestamp`) |
 | `note` | optional free-text observation (2nd argument to `scan`) |
 
-These are additive: rows from the extension/userscript simply leave them blank, so all
+These are additive: rows from the extension simply leave them blank, so all
 outputs merge cleanly.
-
-## Alternative — Tampermonkey userscript
-
-**`ai-source-scraper.user.js`** — for those who already use [Tampermonkey](https://www.tampermonkey.net/) or Violentmonkey: dashboard → **+ New** → paste the file → save. Behaviour is identical to the extension (it's the same engine); the extension is simply the recommended route since it removes the dependency.
 
 ## Use it in 4 steps
 
 1. Open a Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek response that searched the web. **On Perplexity and Mistral, click the sources button under the answer first, so the Sources list opens on the right.**
-2. Click the **AI Source Scraper** pill (bottom right) to open the panel, then click **Scan and add to session** (extension/userscript), or paste the console version. On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's Sources / Activity panel first.
+2. Click the **AI Source Scraper** pill (bottom right) to open the panel, then click **Scan and add to session** (extension), or paste the console version. On Claude, Gemini, ChatGPT and DeepSeek you do **not** need to open the platform's Sources / Activity panel first.
 3. Give the scan a little time to finish; the source count may continue climbing while the scraper discovers and loads sources.
 4. Download CSV / JSON.
 
@@ -165,7 +161,6 @@ flowchart TB
 - `docs/RESEARCH-DESIGN.md` — research designs, methodological variables, prompt-framing examples and codebook values.
 - `extension/` — browser extension source (`manifest.json`, `content.js`); packaged builds are attached to each [release](https://github.com/jannajoceli/ai-source-scraper/releases/latest).
 - `ai-source-scraper-console.js` — no-install browser console version.
-- `ai-source-scraper.user.js` — Tampermonkey/Violentmonkey userscript (alternative to the extension).
 - `assets/` — logo and icon files.
 - `.gitignore` — ignores local exports and editor/OS clutter.
 - `REPOSITORY_NOTES.md` — suggested repository description, topics and setup notes.
@@ -175,11 +170,11 @@ flowchart TB
 | column | meaning |
 |---|---|
 | `rank` | order in the list (proxy for position/prominence) |
-| `capture_id` | one id per scan (extension/userscript) — separates captures in one file |
+| `capture_id` | one id per scan (extension) — separates captures in one file |
 | `capture_timestamp` | ISO time of the scan |
 | `platform` | claude / gemini / chatgpt / perplexity / mistral |
 | `page_url`, `page_title` | the conversation |
-| `session_label` | your free-text note, e.g. the prompt (extension/userscript field) |
+| `session_label` | your free-text note, e.g. the prompt (extension field) |
 | `source_type` | `panel` (full activity list, has a description) vs `inline` (citation chip in the answer) |
 | `citation_status` | **new in v1.8.** `cited`: the answer links to it. `retrieved_only`: the platform lists it as searched or read, but the answer does not cite it. Blank: the platform does not show the difference, or the page does not reveal it when you scan |
 | `search_query` | **new in v1.8.** The search query the platform shows it ran to find this source (Mistral shows it). Blank if the platform does not show its queries; several queries are separated by ` \| ` |
@@ -198,7 +193,7 @@ Every file has the same columns, whatever the platform, so files can be merged. 
 
 ## Console API
 
-The extension and userscript expose `window.aiSourceScraper` with `.scan()`, `.buffer`, `.csv()`, `.json()`, `.clear()`, `.setLabel(s)` for driving captures from the console or chaining into other tooling.
+The extension exposes `window.aiSourceScraper` with `.scan()`, `.buffer`, `.csv()`, `.json()`, `.clear()`, `.setLabel(s)` for driving captures from the console or chaining into other tooling.
 
 ## Tuning
 
