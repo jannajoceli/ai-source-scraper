@@ -5,7 +5,7 @@ All notable changes to the AI Source Scraper are documented here.
 ## v1.8.0 — 2026-12
 
 ### Added
-- **Perplexity** (perplexity.ai; works without an account) **Mistral** (chat.mistral.ai, branded "Vibe"; account required) and **DeepSeek** (chat.deepseek.com, "DSeek" in the UK; account required; open the "Found N web pages" panel before scanning so uncited results are captured as `retrieved_only`).
+- **Perplexity** (perplexity.ai; works without an account), **Mistral** (chat.mistral.ai, branded "Vibe"; account required) and **DeepSeek** (chat.deepseek.com, "DSeek" in the UK; account required; the scan opens its "N web pages" panel itself, so uncited results are captured as `retrieved_only`).
 - **`citation_status`** column: `cited` (the answer links to the source), `retrieved_only` (the platform lists it as searched or read, but the answer does not cite it), or blank (the platform does not show the difference, or the page does not reveal it when you scan).
 - **`search_query`** column: the search query the platform shows it ran for the source (Mistral); blank otherwise.
 - Mistral's collapsed "Searched" list is captured, so results it retrieved but never cited are included and marked `retrieved_only`.

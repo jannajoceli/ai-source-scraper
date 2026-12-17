@@ -407,6 +407,28 @@
     }
   }
 
+  // ===== DeepSeek: open each answer's "N web pages" panel (v1.8) =========
+  // DeepSeek only puts its uncited search results on the page while the
+  // "Search results" side panel is open, so the scan opens it itself.
+  // The button is a toggle: if a click closes the panel, click again.
+  // Opening the panel loads nothing from outside; it only shows the list.
+  const DS_TRIG = /^\d+\s+web pages?$/i;
+  const dsIsTrig = e => DS_TRIG.test((e.innerText || e.textContent || '').trim())
+    && !e.closest('#ai-source-scraper');
+  const dsTriggers = () => [...document.querySelectorAll('div,span,button')]
+    .filter(e => dsIsTrig(e) && !(e.parentElement && dsIsTrig(e.parentElement)));
+  const dsCards = () => [...document.querySelectorAll('a[href^="http"]')]
+    .filter(a => isExt(a) && anchorLines(a) >= 2).length;
+  async function dsOpenPanel(t) {
+    // Wait before checking: while the panel closes, its cards stay on the
+    // page for a moment and would look like an open panel.
+    const waitCards = async () => { await sleep(700); for (let i = 0; i < 12; i++) { if (dsCards()) return true; await sleep(250); } return false; };
+    t.click();
+    if (await waitCards()) return true;
+    t.click();                       // the first click closed an open panel
+    return waitCards();
+  }
+
   // ===== Scan ==============================================================
   async function scan(onTick) {
     const ts = new Date().toISOString();
@@ -430,6 +452,12 @@
     };
     const map = new Map();
     for (const sc of findContainers()) await autoScroll(sc, map, meta, onTick);
+    if (PLATFORM === 'deepseek') {
+      for (const t of dsTriggers()) {
+        if (await dsOpenPanel(t))
+          for (const sc of findContainers()) await autoScroll(sc, map, meta, onTick);
+      }
+    }
     const harvested = [...map.values()].map((r, i) => ({ rank: i + 1, ...r }));
     annotate(harvested);
 

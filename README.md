@@ -43,7 +43,7 @@ Which AI platforms the scraper works on, and whether you need an account. Tested
 
 **Note on Perplexity:** its Sources panel mixes cited and uncited sources. In our test (16 December 2026) it listed 10 sources: 5 linked in the answer text, 2 more cited only through "+N" chips, and 3 never cited in the answer. The scraper marks a source as `cited` only when the answer text links to it and leaves the others blank, because the page does not show which sources a "+N" chip covers until you click it. Before relying on Perplexity data, test it on your own questions (click each chip to see the sources it covers), and read a blank `citation_status` as "unknown", not as "not cited". On Perplexity, open the **Sources** panel before scanning.
 
-**Note on DeepSeek:** turn on Search, then open the **"Found N web pages"** panel before scanning. DeepSeek only puts its uncited results on the page while that panel is open; without it you get the cited sources only. In our test (17 December 2026) the panel listed 12 results: 8 cited in the answer and 4 never cited (`retrieved_only`). DeepSeek does not show its search query, so `search_query` stays blank.
+**Note on DeepSeek:** turn on Search before asking. DeepSeek only puts its uncited results on the page while its **"N web pages"** panel is open, so the scraper opens that panel itself during the scan (you do not need to click it). In our test (17 December 2026) the panel listed 12 results: 8 cited in the answer and 4 never cited (`retrieved_only`). DeepSeek does not show its search query, so `search_query` stays blank.
 
 **What can change when you are signed in:** extra links can appear that are not part of the answer. On Perplexity, signed-in users may see a library "full text" link on source cards; the scraper excludes it.
 
@@ -100,7 +100,7 @@ outputs merge cleanly.
 
 ## Use it in 4 steps
 
-1. Open a Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek response that searched the web. On Perplexity, open its **Sources** panel; on DeepSeek, open its **"Found N web pages"** panel.
+1. Open a Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek response that searched the web. On Perplexity, open its **Sources** panel.
 2. Click the **AI Source Scraper** pill (bottom right) to open the panel, then click **Scan and add to session** (extension/userscript), or paste the console version. On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's Sources / Activity panel first.
 3. Give the scan a little time to finish; the source count may continue climbing while the scraper discovers and loads sources.
 4. Download CSV / JSON.
