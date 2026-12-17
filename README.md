@@ -34,9 +34,10 @@ Which AI platforms the scraper works on, and whether you need an account. Tested
 | Claude | claude.ai | No | v1.0 |
 | Perplexity | perplexity.ai | **Yes**: answers and the Sources panel all work | v1.8 |
 | Mistral (Le Chat, now "Vibe") | chat.mistral.ai | No: the chat box shows, but asking a question opens a log-in page | v1.8 |
+| DeepSeek ("DSeek" in the UK) | chat.deepseek.com | No: opens on a sign-in page | v1.8 |
 | Kimi | kimi.ai / kimi.com | No: asking a question opens a log-in wall | planned (v1.9) |
 | Qwen | chat.qwen.ai | Partly: asks for your birth year before answering | planned (v1.9) |
-| DeepSeek ("DSeek" in the UK) | chat.deepseek.com | No: opens on a sign-in page | v1.8 |
+
 
 **Why this matters for research design:** only ChatGPT, Gemini and Perplexity can serve as a logged-out condition. On every other platform, every capture comes from a signed-in session, so logged-in versus logged-out comparisons are not possible there.
 
