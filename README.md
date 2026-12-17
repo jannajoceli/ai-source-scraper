@@ -33,7 +33,7 @@ Which AI platforms the scraper works on, whether you need an account, and what t
 | Gemini | gemini.google.com | Yes, with usage limits | Nothing: the scraper finds the sources itself | v1.0 |
 | Claude | claude.ai | No | Nothing: the scraper finds the sources itself | v1.0 |
 | Perplexity | perplexity.ai | **Yes**: answers and the Sources panel all work | **Click the sources button under the answer to open the Sources list on the right.** Without it, you only get the sources linked in the answer text | v1.8 |
-| Mistral (Le Chat, now "Vibe") | chat.mistral.ai | No: the chat box shows, but asking a question opens a log-in page | Nothing: the scraper finds the sources itself | v1.8 |
+| Mistral (Le Chat, now "Vibe") | chat.mistral.ai | No: the chat box shows, but asking a question opens a log-in page | **Click the sources button under the answer to open the Sources list on the right.** Without it, you may miss sources | v1.8 |
 | DeepSeek ("DSeek" in the UK) | chat.deepseek.com | No: opens on a sign-in page | Turn on **Search** before asking. The scan opens the "N web pages" panel itself | v1.8 |
 | Kimi | kimi.ai / kimi.com | No: asking a question opens a log-in wall | | planned (v1.9) |
 | Qwen | chat.qwen.ai | Partly: asks for your birth year before answering | | planned (v1.9) |
@@ -43,7 +43,7 @@ Which AI platforms the scraper works on, whether you need an account, and what t
 
 **Note on Perplexity:** its Sources panel mixes cited and uncited sources. In our test (16 December 2026) it listed 10 sources: 5 linked in the answer text, 2 more cited only through "+N" chips, and 3 never cited in the answer. The scraper marks a source as `cited` only when the answer text links to it and leaves the others blank, because the page does not show which sources a "+N" chip covers until you click it. Before relying on Perplexity data, test it on your own questions (click each chip to see the sources it covers), and read a blank `citation_status` as "unknown", not as "not cited".
 
-**On Perplexity, always open the Sources list before scanning:** click the sources button under the answer, so the list of sources opens on the right. Several sources (the uncited ones, and those cited only through "+N" chips) appear only in that list.
+**On Perplexity and Mistral, always open the Sources list before scanning:** click the sources button under the answer, so the list of sources opens on the right. Some sources (on Perplexity, the uncited ones and those cited only through "+N" chips) appear only in that list.
 
 **Note on DeepSeek:** turn on Search before asking. DeepSeek only puts its uncited results on the page while its **"N web pages"** panel is open, so the scraper opens that panel itself during the scan (you do not need to click it). In our test (17 December 2026) the panel listed 12 results: 8 cited in the answer and 4 never cited (`retrieved_only`). DeepSeek does not show its search query, so `search_query` stays blank.
 
@@ -102,7 +102,7 @@ outputs merge cleanly.
 
 ## Use it in 4 steps
 
-1. Open a Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek response that searched the web. **On Perplexity, click the sources button under the answer first, so the Sources list opens on the right.**
+1. Open a Claude / Gemini / ChatGPT / Perplexity / Mistral / DeepSeek response that searched the web. **On Perplexity and Mistral, click the sources button under the answer first, so the Sources list opens on the right.**
 2. Click the **AI Source Scraper** pill (bottom right) to open the panel, then click **Scan and add to session** (extension/userscript), or paste the console version. On Claude, Gemini, ChatGPT and Mistral you do **not** need to open the platform's Sources / Activity panel first.
 3. Give the scan a little time to finish; the source count may continue climbing while the scraper discovers and loads sources.
 4. Download CSV / JSON.

@@ -6,7 +6,7 @@ This guide is for the browser-extension workflow in v1.8. AI Source Scraper capt
 
 Open a response on a supported AI platform (Claude, Gemini, ChatGPT, Perplexity, Mistral or DeepSeek) that has searched the web.
 
-On Claude, Gemini, ChatGPT, Mistral and DeepSeek you do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan. On **Perplexity**, click the sources button under the answer first, so the **Sources** list opens on the right: some of its sources only appear there, and without it you get only the sources linked in the answer text. On **DeepSeek**, the scraper opens the **"N web pages"** panel itself, because its uncited results only appear there.
+On Claude, Gemini, ChatGPT and DeepSeek you do **not** need to open the platform's **Sources** or **Activity** panel first. AI Source Scraper discovers the available sources from the page and handles any loading or scrolling needed during the scan. On **Perplexity** and **Mistral**, click the sources button under the answer first, so the **Sources** list opens on the right: some of its sources only appear there, and without it you get only the sources linked in the answer text. On **DeepSeek**, the scraper opens the **"N web pages"** panel itself, because its uncited results only appear there.
 
 The AI Source Scraper panel starts **minimised**, as a small pill in the bottom-right corner. Click the pill to open it; **–** shrinks it back.
 
