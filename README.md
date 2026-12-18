@@ -209,14 +209,16 @@ The extension exposes `window.aiSourceScraper` with `.scan()`, `.buffer`, `.csv(
 - Fixed in v1.8: earlier versions (v1.3.1–v1.7) could capture the scraper's own "Zenodo DOI" footer link as if it were a source. If you have exports from those versions, remove rows containing `zenodo.20945556`.
 - These interfaces change often. The detection is structure-based (repeating link rows + scroll), not class-name-based, precisely so it survives redesigns; if a future layout breaks it, the `rowOf` / `findContainers` heuristics at the top are where to adjust.
 
-## Acknowledgment
-The code was developed with the assistance of Claude (Anthropic, 2026) through an iterative vibe-coding process.
+## Credits
+
+Concept, method and design: Janna Joceli Omena.
+Code written with Claude (Anthropic), an AI coding assistant, under her direction, through an iterative, method-driven vibe-coding process.
 
 ## How to cite
 
 If you use AI Source Scraper in your research or teaching, please cite the version used:
 
-> Omena, J. J. (2026). *AI Source Scraper* (Version 1.7.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.21400554
+> Omena, J. J. (2026). *AI Source Scraper* (Version 1.8.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25330563
 
-This DOI identifies version 1.7.0. For a general reference to the software across versions, use https://doi.org/10.5281/zenodo.20945555.
+This DOI identifies version 1.8.0. Version 1.7.0: https://doi.org/10.5281/zenodo.21400554. For a general reference to the software across versions, use https://doi.org/10.5281/zenodo.20945555.
 

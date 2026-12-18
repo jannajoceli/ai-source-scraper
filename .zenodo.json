@@ -1,0 +1,18 @@
+{
+  "title": "AI Source Scraper",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Omena, Janna Joceli",
+      "affiliation": "King's College London"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Claude (Anthropic)",
+      "type": "Other"
+    }
+  ],
+  "notes": "Concept, method and design: Janna Joceli Omena. Code written with Claude (Anthropic), an AI coding assistant, under her direction.",
+  "license": "MIT"
+}
